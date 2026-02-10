@@ -1,81 +1,38 @@
-import { useRef, useState } from "react";
-import { View, TextInput, Button, Text } from "react-native";
-
-import { auth, firebaseConfig } from "@/firebase";
-
-import {
-  PhoneAuthProvider,
-  signInWithCredential,
-} from "firebase/auth";
-
-import { FirebaseRecaptchaVerifierModal } from "expo-firebase-recaptcha";
+import { View, StyleSheet } from "react-native";
+import { ThemedView } from "@/components/themed-view";
+import { ThemedText } from "@/components/themed-text";
 
 export default function FireScreen() {
-  const [phone, setPhone] = useState<string>("");
-  const [verificationId, setVerificationId] = useState<string | null>(null);
-  const [otp, setOtp] = useState<string>("");
-
-  const recaptchaVerifier = useRef<FirebaseRecaptchaVerifierModal>(null);
-
-  const sendOtp = async () => {
-    try {
-      const provider = new PhoneAuthProvider(auth);
-
-      const id = await provider.verifyPhoneNumber(
-        phone,
-        recaptchaVerifier.current!
-      );
-
-      setVerificationId(id);
-      alert("OTP sent ✅");
-    } catch (error) {
-      console.log(error);
-      alert("Failed to send OTP ❌");
-    }
-  };
-
-  const verifyOtp = async () => {
-    try {
-      if (!verificationId) return;
-
-      const credential = PhoneAuthProvider.credential(
-        verificationId,
-        otp
-      );
-
-      await signInWithCredential(auth, credential);
-      alert("Login successful 🎉");
-    } catch (error) {
-      console.log(error);
-      alert("Invalid OTP ❌");
-    }
-  };
-
   return (
-    <View style={{ padding: 20 }}>
-      <FirebaseRecaptchaVerifierModal
-        ref={recaptchaVerifier}
-        firebaseConfig={firebaseConfig}
-      />
-
-      <Text>Phone Number</Text>
-      <TextInput
-        placeholder="+91XXXXXXXXXX"
-        value={phone}
-        onChangeText={setPhone}
-        style={{ borderWidth: 1, marginBottom: 10 }}
-      />
-
-      <Button title="Send OTP" onPress={sendOtp} />
-
-      <TextInput
-        placeholder="Enter OTP"
-        value={otp}
-        onChangeText={setOtp}
-        style={{ borderWidth: 1, marginVertical: 10 }}
-      />
-
-      <Button title="Verify OTP" onPress={verifyOtp} />
-    </View>
+    <ThemedView style={styles.container}>
+      <ThemedText type="title" style={styles.title}>
+        Phone auth (Firebase)
+      </ThemedText>
+      <ThemedText style={styles.message}>
+        Phone sign-in with OTP is not available in this build. expo-firebase-recaptcha is not compatible with Expo SDK 54.
+      </ThemedText>
+      <ThemedText style={styles.hint}>
+        For production phone auth, use React Native Firebase (@react-native-firebase/app, @react-native-firebase/auth) with a development build.
+      </ThemedText>
+    </ThemedView>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: "center",
+    paddingHorizontal: 24,
+  },
+  title: {
+    marginBottom: 16,
+  },
+  message: {
+    opacity: 0.9,
+    marginBottom: 12,
+  },
+  hint: {
+    fontSize: 14,
+    opacity: 0.7,
+  },
+});
