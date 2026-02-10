@@ -9,7 +9,12 @@
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "Camera access required",
+        "NSContactsUsageDescription": "Contacts access required",
+        "NSPhotoLibraryUsageDescription": "Gallery access required"
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -18,8 +23,14 @@
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
+      "permissions": [
+        "CAMERA",
+        "READ_CONTACTS",
+        "READ_MEDIA_IMAGES"
+      ],
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.nimit28.permission"
     },
     "web": {
       "output": "static",
@@ -27,6 +38,8 @@
     },
     "plugins": [
       "expo-router",
+      "expo-dev-client",
+      "expo-notifications",
       [
         "expo-splash-screen",
         {
@@ -38,11 +51,18 @@
             "backgroundColor": "#000000"
           }
         }
-      ]
+      ],
+      ["expo-build-properties",{"android":{"compileSdkVersion":35,"targetSdkVersion":35,"minSdkVersion":24,"buildToolsVersion":"35.0.0"}}]
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "fb04c0e0-1da0-4d31-bdf8-0f1c9f427c9f"
+      }
     }
   }
 }
